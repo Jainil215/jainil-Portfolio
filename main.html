@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jainil Patel | IT & NOC Engineer</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+  // Scroll reveal for cards & headings (from previous message)
+  const reveals = document.querySelectorAll('.skill-box, .project, .exp-box, section h2');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('slide-up');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => {
+    el.classList.add('fade-in');
+    observer.observe(el);
+  });
+
+  // NOC dashboard value animation
+  const animateValues = () => {
+    document.querySelectorAll('.noc-card .value').forEach(el => {
+      const from = parseFloat(el.dataset.from);
+      const to = parseFloat(el.dataset.to);
+      const isInt = Number.isInteger(to);
+      const duration = 1500;
+      const start = performance.now();
+
+      const tick = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        let current = from + (to - from) * p;
+        el.textContent = isInt ? Math.round(current) : current.toFixed(1);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  };
+
+  const dashSection = document.querySelector('#dashboard');
+  if (dashSection) {
+    const dashObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateValues();
+          dashObs.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    dashObs.observe(dashSection);
+  }
+</script>
+</head>
+<body>
+
+    <!-- NAVBAR WITH LOGO -->
+    <nav>
+        <div class="nav-container">
+            <img src="logo.png" alt="Logo" class="logo"> <!-- YOUR CUSTOM LOGO -->
+            <a href="#contact" class="nav-btn">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="fade-in">
+        <div class="container">
+            <h1 class="slide-up">Jainil Patel</h1>
+        <p class="subtitle slide-up-delay">
+            NOC Engineer • VoIP Monitoring • Network Troubleshooting
+        </p>
+        <p class="subtitle slide-up-delay">
+            Monitoring SIP, QoS, and routing to keep networks stable and calls crystal clear.
+            <!-- DOWNLOAD RESUME BUTTON -->
+        </div>
+        <a href="Jainil_Patel_Resume.pdf" download class="btn pulse">Download Résumé</a>
+        </p>
+        <a href="#projects" class="btn btn-ghost">View NOC Projects</a>
+        <a href="#experience" class="btn btn-ghost">Experience Timeline</a>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="fade-in">
+        <div class="container">
+            <h2>About Me</h2>
+            <p>
+                I am an IT professional with hands-on experience in NOC operations, VoIP monitoring, 
+                and network troubleshooting. I specialize in analyzing SIP signaling, optimizing routing, 
+                and resolving system issues to maintain high service uptime.
+            </p>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="fade-in">
+        <div class="container">
+            <h2>Experience</h2>
+            <div class="timeline">
+                    <div class="timeline-item">
+                    <div class="exp-box pop">
+                        <h3>Navpad Infotech — NOC Engineer & Technical Support</h3>
+                        <p>
+                            Monitored VoIP and network performance across multi-carrier routes, analyzing SIP signaling,
+                        latency, jitter, and packet loss to maintain service quality. Optimized routing based on QoS 
+                        thresholds and provider performance while resolving computer, network, and connectivity issues 
+                        through detailed root-cause analysis.
+                        </p>
+                    </div>
+                    </div>
+                    <div class="timeline-item">
+                    <div class="exp-box pop">
+                    <h3>Cloudcom Infotech — NOC Engineer</h3>
+                    <p>
+                        Monitored VoIP traffic and analyzed SIP signalling and QoS metrics to ensure enterprise-grade 
+                    call quality. Performed dynamic route optimization, identified network anomalies, and escalated 
+                    impairments as needed. Collaborated with engineering teams to troubleshoot routing issues and 
+                    provider performance deviations.
+                    </p>
+                    </div>
+                    </div> 
+                    <div class="timeline-item">    
+                    <div class="exp-box pop">
+                    <h3>McDonald's — Crew Member (Vaughan, ON)</h3>
+                    <p>
+                    Delivered fast, efficient customer service in a high-volume environment while maintaining 
+                    accuracy and teamwork under pressure.
+                    </p>
+                    </div>
+                    </div> 
+                    <div class="timeline-item">
+                    <div class="exp-box pop">
+                    <h3>Kipling Optics — Sales Representative (Etobicoke, ON)</h3>
+                    <p>
+                    Provided eyewear recommendations, assisted customers with product selection, and maintained 
+                    strong customer relationships through clear communication and service.
+                    </p>
+                    </div>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOC Dashboard -->
+    <section id="dashboard">
+            <div class="container">
+                <h2>Live NOC Snapshot (Simulated)</h2>
+                <div class="noc-grid">
+                <div class="noc-card">
+                    <span class="label">Active Calls</span>
+                    <span class="value" data-from="420" data-to="580">580</span>
+                </div>
+                <div class="noc-card">
+                    <span class="label">Avg Jitter (ms)</span>
+                    <span class="value" data-from="12" data-to="7">7</span>
+                </div>
+                <div class="noc-card">
+                    <span class="label">Packet Loss (%)</span>
+                    <span class="value" data-from="0.9" data-to="0.3">0.3</span>
+                </div>
+                <div class="noc-card">
+                    <span class="label">Alerts (Last 24h)</span>
+                    <span class="value" data-from="32" data-to="9">9</span>
+                </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- SKILLS -->
+     
+    <section id="skills">
+    <div class="container">
+        <h2>Core Skills</h2>
+        <div class="skills-grid">
+        <div class="skill-box">
+            <h3>Network & VoIP</h3>
+            <p>VLANs, OSPF, SIP, VoIP routing, QoS tuning.</p>
+        </div>
+        <div class="skill-box">
+            <h3>Monitoring & NOC</h3>
+            <p>Latency/jitter monitoring, alert triage, escalation workflows.</p>
+        </div>
+        <div class="skill-box">
+            <h3>Troubleshooting</h3>
+            <p>Packet inspection, SIP logs, root-cause analysis for incidents.</p>
+        </div>
+        <div class="skill-box">
+            <h3>Systems & Tools</h3>
+            <p>Linux & Windows, ticketing systems, collaboration with engineering.</p>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- PROJECTS -->
+     <section id="projects">
+        <div class="container">
+            <h2>Monitoring & Lab Projects</h2>
+
+            <div class="project">
+            <h3>SIP & QoS Monitoring Workflow</h3>
+            <p>
+                Built a monitoring workflow to track SIP signalling, jitter, latency, and packet loss
+                across multi-carrier VoIP routes, with clear thresholds and escalation paths.
+            </p>
+            <ul class="project-tags">
+                <li>SIP</li><li>VoIP</li><li>QoS</li><li>NOC</li>
+            </ul>
+            </div>
+
+            <div class="project">
+            <h3>Network Troubleshooting Playbook</h3>
+            <p>
+                Designed a structured troubleshooting guide for latency diagnosis, routing path tracing,
+                SIP log analysis, and packet inspection to speed up incident resolution.
+            </p>
+            <ul class="project-tags">
+                <li>Root Cause</li><li>Packet Capture</li><li>Incident Response</li>
+            </ul>
+            </div>
+
+            <div class="project">
+            <h3>Virtual Lab with VLANs & OSPF</h3>
+            <p>
+                Created a virtual lab using Packet Tracer/GNS3 with VLAN segmentation and OSPF routing
+                to simulate enterprise network topologies and failure scenarios.
+            </p>
+            <ul class="project-tags">
+                <li>VLANs</li><li>OSPF</li><li>GNS3</li><li>Lab</li>
+            </ul>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- CONTACT -->
+    <section id="contact" class="fade-in">
+        <div class="container">
+            <h2>Contact</h2>
+            <p>Email: jainilpatelwork@gmail.com</p>
+            <p>Location: Toronto, ON</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Jainil Patel — Portfolio Website</p>
+    </footer>
+
+</body>
+</html>
